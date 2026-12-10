@@ -9,11 +9,27 @@
     --navy-dark: #09172a;
     --red: #df1f32;
     --red-hover: #bd1728;
-    --background: #f3f5f9;
+    --background: #f4f6f9;
     --text: #17253b;
     --muted: #c5d0df;
     --white: #ffffff;
     --border: #dce3ed;
+}
+
+@font-face {
+    font-family: "VSTV6 Telugu";
+    src: url("../fonts/NotoSansTelugu-Regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "VSTV6 Telugu";
+    src: url("../fonts/NotoSansTelugu-Bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
 }
 
 * {
@@ -33,7 +49,7 @@ body {
     overflow-x: hidden;
     background: var(--background);
     color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "VSTV6 Telugu", "Nirmala UI", "Gautami", Arial, sans-serif;
     font-size: 16px;
     line-height: 1.6;
 }
@@ -46,6 +62,13 @@ a {
     color: inherit;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(223, 31, 50, .42);
+    outline-offset: 3px;
+}
+
 button,
 input {
     font: inherit;
@@ -54,17 +77,20 @@ input {
 /* ---------- HEADER ---------- */
 
 .site-header {
+    position: relative;
+    z-index: 2;
     width: 100%;
     background: var(--white);
-    border-bottom: 3px solid var(--red);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 22px rgba(16, 36, 64, .06);
 }
 
 .topbar {
     width: 100%;
-    max-width: 1500px;
-    min-height: 84px;
+    max-width: 1440px;
+    min-height: 88px;
     margin: 0 auto;
-    padding: 10px 4%;
+    padding: 12px 4%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -73,9 +99,9 @@ input {
 
 .brand {
     display: inline-flex;
-    flex: 0 0 155px;
-    width: 155px;
-    height: 60px;
+    flex: 0 0 170px;
+    width: 170px;
+    height: 64px;
     align-items: center;
     justify-content: center;
     overflow: hidden;
@@ -92,8 +118,8 @@ input {
     display: block;
     width: 100%;
     height: 100%;
-    max-width: 155px;
-    max-height: 60px;
+    max-width: 170px;
+    max-height: 64px;
     object-fit: contain;
     object-position: center;
 }
@@ -106,18 +132,21 @@ input {
     min-width: 0;
     align-items: center;
     justify-content: flex-end;
-    gap: 24px;
+    gap: 28px;
 }
 
 .main-nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 24px;
 }
 
 .main-nav a {
-    display: inline-block;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
     padding: 8px 0;
     color: var(--navy);
     font-size: 14px;
@@ -125,10 +154,30 @@ input {
     line-height: 1.4;
     text-decoration: none;
     white-space: nowrap;
+    transition: color .2s ease;
 }
 
-.main-nav a:hover {
+.main-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--red);
+    content: "";
+    transition: transform .2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
     color: var(--red);
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+    transform: scaleX(1);
 }
 
 /* ---------- SEARCH ---------- */
@@ -136,16 +185,16 @@ input {
 .search-form {
     display: flex;
     align-items: stretch;
-    gap: 7px;
+    gap: 8px;
     margin: 0;
 }
 
 .search-form input {
-    width: 200px;
+    width: 190px;
     min-width: 0;
-    padding: 10px 12px;
+    padding: 9px 15px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 999px;
     outline: none;
     background: var(--white);
     color: var(--text);
@@ -154,12 +203,13 @@ input {
 .search-form input:focus {
     border-color: var(--navy);
     box-shadow: 0 0 0 3px rgba(16, 36, 64, .08);
+    outline: none;
 }
 
 .search-form button {
-    padding: 10px 17px;
+    padding: 9px 18px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 999px;
     background: var(--red);
     color: var(--white);
     font-weight: 700;
@@ -195,12 +245,13 @@ input {
     width: 100%;
     background: var(--navy);
     color: var(--white);
+    border-top: 3px solid var(--red);
 }
 
 .ticker-inner {
     width: 100%;
-    max-width: 1500px;
-    min-height: 42px;
+    max-width: 1440px;
+    min-height: 43px;
     margin: 0 auto;
     padding: 10px 4%;
     display: flex;
@@ -209,7 +260,7 @@ input {
 }
 
 .ticker-inner strong {
-    color: #ff4355;
+    color: #ff6876;
     font-size: 14px;
     white-space: nowrap;
 }
@@ -229,7 +280,7 @@ input {
 
 .container {
     width: 92%;
-    max-width: 1200px;
+    max-width: 1280px;
     min-width: 0;
     margin: 0 auto;
     padding: 34px 0 48px;
@@ -248,7 +299,7 @@ input {
 .content-card {
     padding: 26px;
     border: 1px solid #e0e6ef;
-    border-radius: 10px;
+    border-radius: 14px;
     background: var(--white);
     box-shadow: 0 4px 18px rgba(16, 36, 64, .04);
 }
@@ -296,7 +347,7 @@ input {
     width: 100%;
     flex-shrink: 0;
     margin-top: auto;
-    padding: 42px 4% 0;
+    padding: 48px 4% 0;
     background: var(--navy-dark);
     color: var(--white);
 }

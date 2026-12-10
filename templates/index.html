@@ -5,7 +5,7 @@
 
 {% block head %}
 <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/home.css', v=4) }}">
+    href="{{ url_for('static', filename='css/home.css', v=6) }}">
 {% endblock %}
 
 {% block content %}
@@ -101,7 +101,9 @@
         </section>
     {% else %}
         <section class="home-empty">
-            <span class="empty-mark" aria-hidden="true">V6</span>
+            <img class="empty-logo"
+                 src="{{ url_for('static', filename='images/vstv6-logo.png') }}"
+                 alt="VSTV6 Digital Media">
             <p class="home-kicker">VSTV6 డిజిటల్ మీడియా</p>
             <h2>తాజా వార్తలు త్వరలో</h2>
             <p>ప్రచురించిన తెలుగు వార్తలు ఇక్కడ కనిపిస్తాయి.</p>
