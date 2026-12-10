@@ -18,7 +18,11 @@ def app(tmp_path, monkeypatch):
         db.drop_all()
 
 def test_home(app):
-    assert app.test_client().get("/").status_code == 200
+    response = app.test_client().get("/")
+    assert response.status_code == 200
+    assert response.data.index(b'<div class="topbar">') < response.data.index(
+        b'<div class="ticker">'
+    )
 
 def test_sitemap(app):
     response = app.test_client().get("/sitemap.xml")
@@ -190,6 +194,8 @@ def test_public_news_pages_only_show_telugu_headline_and_body(
     client = app.test_client()
     home = client.get("/")
     assert home.status_code == 200
+    assert b'class="ticker-headline"' in home.data
+    assert b'href="/news/mixed-story"' in home.data
     assert "తెలుగు వార్త శీర్షిక".encode() in home.data
     assert "తెలుగు headline".encode() in home.data
     assert "English teaser".encode() not in home.data

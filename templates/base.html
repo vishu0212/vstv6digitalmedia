@@ -22,7 +22,7 @@
           href="{{ url_for('static', filename='images/vstv6-logo.png') }}">
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/main.css', v=11) }}">
+          href="{{ url_for('static', filename='css/main.css', v=12) }}">
 
     <link rel="alternate"
           type="application/rss+xml"
@@ -83,7 +83,30 @@
     <div class="ticker">
         <div class="ticker-inner">
             <strong>VSTV6 వార్తలు</strong>
-            <span>తెలంగాణ · జాతీయం · క్రీడలు · వ్యాపారం · సాంకేతికం</span>
+            {% if latest_headlines %}
+            <div class="ticker-viewport"
+                 role="region"
+                 aria-label="తాజా వార్తల శీర్షికలు"
+                 tabindex="0">
+                <div class="ticker-track">
+                    <div class="ticker-group">
+                        {% for headline in latest_headlines %}
+                        <a class="ticker-headline"
+                           href="{{ url_for('articles.detail', slug=headline.slug) }}">
+                            {{ headline.telugu_title }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                    <div class="ticker-group" aria-hidden="true">
+                        {% for headline in latest_headlines %}
+                        <span class="ticker-headline">{{ headline.telugu_title }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <span class="ticker-empty">తెలంగాణ · జాతీయం · క్రీడలు · వ్యాపారం · సాంకేతికం</span>
+            {% endif %}
         </div>
     </div>
 </header>

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from getpass import getpass
 
 from flask import Flask, render_template, send_from_directory
+from sqlalchemy.orm import load_only
 
 from config import Config
 from extensions import db, login_manager, csrf, migrate
@@ -58,7 +59,36 @@ def create_app():
     # Global template variables
     @app.context_processor
     def globals_for_templates():
-        return {"now": datetime.now(timezone.utc)}
+        latest_headlines = []
+        query = (
+            Article.query
+            .filter(
+                Article.status == "published",
+                Article.language == "te",
+                Article.title_te.isnot(None),
+                Article.title_te != "",
+            )
+            .options(
+                load_only(
+                    Article.id,
+                    Article.slug,
+                    Article.title_te,
+                    Article.body_te,
+                )
+            )
+            .order_by(Article.published_at.desc(), Article.created_at.desc())
+            .yield_per(100)
+        )
+        for article in query:
+            if article.has_telugu_story:
+                latest_headlines.append(article)
+                if len(latest_headlines) == 8:
+                    break
+
+        return {
+            "now": datetime.now(timezone.utc),
+            "latest_headlines": latest_headlines,
+        }
 
     # Error handlers
     @app.errorhandler(404)
