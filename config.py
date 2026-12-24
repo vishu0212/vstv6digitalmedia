@@ -18,8 +18,13 @@ class Config:
         "pool_recycle": 280,
     }
     if (SQLALCHEMY_DATABASE_URI or "").startswith("mysql"):
+        ssl_options = {"check_hostname": True}
+
+        if ca_path:
+            ssl_options["ca"] = ca_path
+
         engine_options["connect_args"] = {
-            "ssl": {"ca": ca_path} if ca_path else {}
+            "ssl": ssl_options
         }
 
     SQLALCHEMY_ENGINE_OPTIONS = engine_options
